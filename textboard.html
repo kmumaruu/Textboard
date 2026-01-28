@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Text Board - Display</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(45deg, #a18cd1 0%, #fbc2eb 100%);
+            background: linear-gradient(to right, #4facfe 0%, #00f2fe 0%, #7b4397 100%);
+        }
+
+        /* Container for all pages */
+        .page-container {
+            width: 100%;
+            max-width: 1200px;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Login Page */
+        .login-box {
+            background: #fff;
+            width: 400px;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            margin: auto;
+        }
+
+        .login-box h2 {
+            margin-bottom: 30px;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .input-field {
+            display: flex;
+            align-items: center;
+            border-bottom: 2px solid #d9d9d9;
+            padding: 5px 0;
+        }
+
+        .input-field i {
+            color: #adadad;
+            margin-right: 10px;
+        }
+
+        .input-field input {
+            border: none;
+            outline: none;
+            width: 100%;
+            padding: 8px 0;
+            font-size: 16px;
+        }
+
+        .forgot-pass {
+            display: block;
+            text-align: right;
+            font-size: 12px;
+            color: #666;
+            text-decoration: none;
+            margin-top: 5px;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 25px;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+            background: linear-gradient(to right, #4facfe 0%, #d16ba5 100%);
+            margin: 30px 0;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            opacity: 0.9;
+        }
+
+        .social-login p, .signup-link p {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-decoration: none;
+        }
+
+        .fb { background-color: #3b5998; }
+        .tw { background-color: #1da1f2; }
+        .go { background-color: #ea4335; }
+
+        .signup-link {
+            margin-top: 50px;
+        }
+
+        .signup-link a {
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        /* OTP Page */
+        .otp-box {
+            background: #fff;
+            width: 400px;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            margin: auto;
+            display: none;
+        }
+
+        .otp-box h2 {
+            margin-bottom: 20px;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .otp-description {
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .otp-input-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .otp-digit {
+            width: 50px;
+            height: 60px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            border: 2px solid #d9d9d9;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .otp-digit:focus {
+            border-color: #4facfe;
+            box-shadow: 0 0 5px rgba(79, 172, 254, 0.5);
+        }
+
+        .otp-timer {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .otp-timer span {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .otp-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 25px;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+            background: linear-gradient(to right, #4facfe 0%, #d16ba5 100%);
+            margin: 15px 0;
+            transition: 0.3s;
+        }
+
+        .otp-btn:hover {
+            opacity: 0.9;
+        }
+
+        .otp-btn:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+        }
+
+        .resend-otp {
+            font-size: 13px;
+            color: #666;
+            margin-top: 15px;
+        }
+
+        .resend-otp a {
+            color: #4facfe;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* Waiting Page */
+        .waiting-box {
+            background: #fff;
+            width: 400px;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            margin: auto;
+            display: none;
+        }
+
+        .waiting-box h2 {
+            margin-bottom: 20px;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .waiting-description {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .spinner {
+            width: 70px;
+            height: 70px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #4facfe;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 30px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .waiting-status {
+            font-size: 14px;
+            color: #666;
+            margin-top: 20px;
+        }
+
+        .waiting-status span {
+            color: #4facfe;
+            font-weight: 500;
+        }
+
+        /* Notification */
+        .notification-popup {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #2ecc71;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            display: none;
+            z-index: 1000;
+            max-width: 300px;
+        }
+
+        .notification-popup.error {
+            background: #e74c3c;
+        }
+
+        .notification-popup.info {
+            background: #3498db;
+        }
+
+        .notification-content {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .notification-content i {
+            font-size: 20px;
+        }
+
+        .notification-text {
+            flex: 1;
+        }
+
+        .notification-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .notification-message {
+            font-size: 14px;
+        }
+
+        .close-notification {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        /* Main Display Page */
+        .main-display {
+            display: none;
+            width: 100%;
+            height: 100vh;
+            flex-direction: column;
+            background: linear-gradient(135deg, #1a2a6c, #2d3b8f);
+            color: #fff;
+        }
+
+        .header {
+            text-align: center;
+            padding: 20px;
+            background-color: rgba(0, 0, 0, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .main-display h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+
+        .status {
+            display: inline-block;
+            background-color: #4CAF50;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.8; }
+            50% { opacity: 1; }
+            100% { opacity: 0.8; }
+        }
+
+        .display-area {
+            flex: 1;
+            margin: 20px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(5px);
+        }
+
+        .message-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 15px;
+            border-left: 5px solid #4facfe;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.85rem;
+            opacity: 0.8;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 8px;
+        }
+
+        .message-content {
+            font-size: 1.1rem;
+            line-height: 1.5;
+            word-break: break-word;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 40px 20px;
+            opacity: 0.7;
+            font-size: 1.1rem;
+        }
+
+        .instructions {
+            padding: 15px;
+            margin: 0 20px 20px;
+            text-align: center;
+            background-color: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .api-info {
+            background-color: rgba(0, 0, 0, 0.3);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            margin-top: 10px;
+            word-break: break-all;
+            border: 1px dashed rgba(255, 255, 255, 0.2);
+        }
+
+        .user-info {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .user-info i {
+            color: #4facfe;
+        }
+
+        .logout-btn {
+            background: rgba(231, 76, 60, 0.8);
+            color: white;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: rgba(231, 76, 60, 1);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .login-box, .otp-box, .waiting-box {
+                width: 90%;
+                padding: 30px 20px;
+            }
+            
+            .main-display h1 {
+                font-size: 1.8rem;
+            }
+            
+            .display-area {
+                margin: 10px;
+                padding: 15px;
+            }
+            
+            .message-content {
+                font-size: 1rem;
+            }
+            
+            .otp-digit {
+                width: 40px;
+                height: 50px;
+                font-size: 20px;
+            }
+            
+            .user-info {
+                position: relative;
+                top: 0;
+                right: 0;
+                justify-content: center;
+                margin: 15px auto;
+                width: fit-content;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .otp-input-container {
+                gap: 5px;
+            }
+            
+            .otp-digit {
+                width: 35px;
+                height: 45px;
+                font-size: 18px;
+            }
+            
+            .main-display h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <!-- Login Page -->
+        <div class="login-box" id="loginBox">
+            <h2>Sign In</h2>
+            <div class="input-group">
+                <label>Username or Email</label>
+                <div class="input-field">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="username" placeholder="Enter your username or email">
+                </div>
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <div class="input-field">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="password" placeholder="Enter your password">
+                </div>
+                <a href="#" class="forgot-pass">Forgot Password?</a>
+            </div>
+            <button class="login-btn" id="loginBtn">LOGIN</button>
+            
+            <div class="social-login">
+                <p>Or sign in with</p>
+                <div class="social-icons">
+                    <a href="#" class="fb"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="tw"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="go"><i class="fab fa-google"></i></a>
+                </div>
+            </div>
+            
+            <div class="signup-link">
+                <p>Don't have an account? <a href="#">Sign Up</a></p>
+            </div>
+        </div>
+
+        <!-- OTP Page -->
+        <div class="otp-box" id="otpBox">
+            <h2>OTP Verification</h2>
+            <div class="otp-description">
+                We have sent a 5-digit OTP to the remote controller.
+                Please wait for the notification and enter the OTP below.
+            </div>
+            
+            <div class="otp-input-container">
+                <input type="text" class="otp-digit" maxlength="1" data-index="1">
+                <input type="text" class="otp-digit" maxlength="1" data-index="2">
+                <input type="text" class="otp-digit" maxlength="1" data-index="3">
+                <input type="text" class="otp-digit" maxlength="1" data-index="4">
+                <input type="text" class="otp-digit" maxlength="1" data-index="5">
+            </div>
+            
+            <div class="otp-timer" id="otpTimer">
+                OTP expires in: <span id="timer">05:00</span>
+            </div>
+            
+            <button class="otp-btn" id="verifyOtpBtn" disabled>VERIFY OTP</button>
+            <button class="otp-btn" id="cancelOtpBtn" style="background: linear-gradient(to right, #95a5a6, #7f8c8d);">CANCEL</button>
+            
+            <div class="resend-otp">
+                Didn't receive OTP? <a href="#" id="resendOtpLink">Resend OTP</a>
+            </div>
+        </div>
+
+        <!-- Waiting Page -->
+        <div class="waiting-box" id="waitingBox">
+            <div class="spinner"></div>
+            <h2>Waiting for Approval</h2>
+            <div class="waiting-description">
+                Your OTP has been verified successfully.
+                Please wait while the remote controller approves your access request.
+            </div>
+            <div class="waiting-status">
+                Status: <span id="waitingStatus">Pending approval...</span>
+            </div>
+            <button class="otp-btn" id="cancelWaitingBtn" style="background: linear-gradient(to right, #95a5a6, #7f8c8d); margin-top: 30px;">CANCEL</button>
+        </div>
+
+        <!-- Main Display Page -->
+        <div class="main-display" id="mainDisplay">
+            <div class="user-info">
+                <i class="fas fa-user-circle"></i>
+                <span id="displayUsername">User</span>
+                <button class="logout-btn" id="logoutBtn">Logout</button>
+            </div>
+            
+            <div class="header">
+                <h1>Online Text Board</h1>
+                <p class="subtitle">Live message display board</p>
+                <div class="status">LIVE</div>
+            </div>
+            
+            <div class="display-area" id="displayArea">
+                <div class="message-container" id="messageContainer">
+                    <div class="empty-message" id="emptyMessage">
+                        Waiting for messages... Messages will appear here in real-time.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="instructions">
+                <p>This board displays messages sent from the Text Board Controller.</p>
+                <p>Messages are updated automatically every 3 seconds.</p>
+                <div class="api-info">
+                    API: 1cfd51cf-1472-4fde-acb4-09c104204f75
+                </div>
+            </div>
+        </div>
+
+        <!-- Notification -->
+        <div class="notification-popup" id="notificationPopup">
+            <div class="notification-content">
+                <i class="fas fa-bell"></i>
+                <div class="notification-text">
+                    <div class="notification-title" id="notificationTitle">Notification</div>
+                    <div class="notification-message" id="notificationMessage"></div>
+                </div>
+                <button class="close-notification" id="closeNotification">&times;</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // API configuration
+        const BOARD_ID = '1cfd51cf-1472-4fde-acb4-09c104204f75';
+        
+        // DOM elements
+        const loginBox = document.getElementById('loginBox');
+        const otpBox = document.getElementById('otpBox');
+        const waitingBox = document.getElementById('waitingBox');
+        const mainDisplay = document.getElementById('mainDisplay');
+        const notificationPopup = document.getElementById('notificationPopup');
+        
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const loginBtn = document.getElementById('loginBtn');
+        const otpDigits = document.querySelectorAll('.otp-digit');
+        const verifyOtpBtn = document.getElementById('verifyOtpBtn');
+        const cancelOtpBtn = document.getElementById('cancelOtpBtn');
+        const cancelWaitingBtn = document.getElementById('cancelWaitingBtn');
+        const resendOtpLink = document.getElementById('resendOtpLink');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const displayUsername = document.getElementById('displayUsername');
+        const waitingStatus = document.getElementById('waitingStatus');
+        
+        const messageContainer = document.getElementById('messageContainer');
+        const emptyMessage = document.getElementById('emptyMessage');
+        
+        // State variables
+        let currentUser = null;
+        let generatedOtp = '';
+        let otpTimerInterval;
+        let otpTimeLeft = 300;
+        let isApproved = false;
+        let displayedMessages = new Set();
+        
+        // Show notification
+        function showNotification(title, message, type = 'info') {
+            document.getElementById('notificationTitle').textContent = title;
+            document.getElementById('notificationMessage').textContent = message;
+            
+            notificationPopup.className = 'notification-popup';
+            notificationPopup.classList.add(type);
+            notificationPopup.style.display = 'block';
+            
+            setTimeout(() => {
+                notificationPopup.style.display = 'none';
+            }, 5000);
+        }
+        
+        // Close notification
+        document.getElementById('closeNotification').addEventListener('click', () => {
+            notificationPopup.style.display = 'none';
+        });
+        
+        // Generate OTP
+        function generateOTP() {
+            return Math.floor(10000 + Math.random() * 90000).toString();
+        }
+        
+        // Start OTP timer
+        function startOtpTimer() {
+            otpTimeLeft = 300;
+            updateOtpTimerDisplay();
+            
+            otpTimerInterval = setInterval(() => {
+                otpTimeLeft--;
+                updateOtpTimerDisplay();
+                
+                if (otpTimeLeft <= 0) {
+                    clearInterval(otpTimerInterval);
+                    showNotification('OTP Expired', 'Your OTP has expired. Please request a new one.', 'error');
+                    verifyOtpBtn.disabled = true;
+                }
+            }, 1000);
+        }
+        
+        // Update OTP timer
+        function updateOtpTimerDisplay() {
+            const minutes = Math.floor(otpTimeLeft / 60);
+            const seconds = otpTimeLeft % 60;
+            document.getElementById('timer').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+        
+        // Send OTP to remote
+        function sendOtpToRemote(otp) {
+            const otpData = {
+                otp: otp,
+                user: currentUser,
+                timestamp: new Date().toISOString(),
+                boardId: BOARD_ID
+            };
+            
+            localStorage.setItem('otp_for_remote', JSON.stringify(otpData));
+            
+            window.dispatchEvent(new StorageEvent('storage', {
+                key: 'otp_for_remote',
+                newValue: localStorage.getItem('otp_for_remote')
+            }));
+            
+            showNotification('OTP Sent', 'A 5-digit OTP has been sent to the remote controller.', 'info');
+        }
+        
+        // Check approval status
+        function checkApprovalStatus() {
+            const approvalData = localStorage.getItem('access_approved');
+            
+            if (approvalData) {
+                const approval = JSON.parse(approvalData);
+                
+                if (approval.user === currentUser && approval.boardId === BOARD_ID) {
+                    isApproved = true;
+                    waitingStatus.textContent = 'Approved! Redirecting...';
+                    
+                    localStorage.removeItem('access_approved');
+                    
+                    setTimeout(() => {
+                        waitingBox.style.display = 'none';
+                        mainDisplay.style.display = 'flex';
+                        displayUsername.textContent = currentUser;
+                        
+                        fetchMessages();
+                        setInterval(fetchMessages, 3000);
+                    }, 1000);
+                }
+            }
+        }
+        
+        // Login
+        loginBtn.addEventListener('click', () => {
+            const username = usernameInput.value.trim();
+            const password = passwordInput.value.trim();
+            
+            if (!username || !password) {
+                showNotification('Login Error', 'Please enter both username and password.', 'error');
+                return;
+            }
+            
+            if (username.length < 3) {
+                showNotification('Login Error', 'Username must be at least 3 characters.', 'error');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showNotification('Login Error', 'Password must be at least 6 characters.', 'error');
+                return;
+            }
+            
+            loginBtn.disabled = true;
+            loginBtn.textContent = 'LOGGING IN...';
+            
+            setTimeout(() => {
+                currentUser = username;
+                generatedOtp = generateOTP();
+                
+                loginBox.style.display = 'none';
+                otpBox.style.display = 'block';
+                
+                sendOtpToRemote(generatedOtp);
+                startOtpTimer();
+                
+                loginBtn.disabled = false;
+                loginBtn.textContent = 'LOGIN';
+                passwordInput.value = '';
+            }, 1000);
+        });
+        
+        // OTP input handling
+        otpDigits.forEach((digit, index) => {
+            digit.addEventListener('input', (e) => {
+                const value = e.target.value;
+                
+                if (!/^\d*$/.test(value)) {
+                    e.target.value = '';
+                    return;
+                }
+                
+                if (value && index < otpDigits.length - 1) {
+                    otpDigits[index + 1].focus();
+                }
+                
+                checkOtpCompletion();
+            });
+            
+            digit.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && !digit.value && index > 0) {
+                    otpDigits[index - 1].focus();
+                }
+            });
+        });
+        
+        // Check OTP completion
+        function checkOtpCompletion() {
+            let isComplete = true;
+            let enteredOtp = '';
+            
+            otpDigits.forEach(digit => {
+                if (!digit.value) {
+                    isComplete = false;
+                } else {
+                    enteredOtp += digit.value;
+                }
+            });
+            
+            verifyOtpBtn.disabled = !isComplete;
+            return isComplete;
+        }
+        
+        // Verify OTP
+        verifyOtpBtn.addEventListener('click', () => {
+            let enteredOtp = '';
+            otpDigits.forEach(digit => {
+                enteredOtp += digit.value;
+            });
+            
+            if (enteredOtp === generatedOtp) {
+                clearInterval(otpTimerInterval);
+                
+                const verificationData = {
+                    user: currentUser,
+                    otp: enteredOtp,
+                    verified: true,
+                    timestamp: new Date().toISOString(),
+                    boardId: BOARD_ID
+                };
+                
+                localStorage.setItem('otp_verified', JSON.stringify(verificationData));
+                
+                window.dispatchEvent(new StorageEvent('storage', {
+                    key: 'otp_verified',
+                    newValue: localStorage.getItem('otp_verified')
+                }));
+                
+                otpBox.style.display = 'none';
+                waitingBox.style.display = 'block';
+                
+                const approvalCheckInterval = setInterval(checkApprovalStatus, 1000);
+                
+                setTimeout(() => {
+                    if (!isApproved) {
+                        clearInterval(approvalCheckInterval);
+                        showNotification('Timeout', 'Approval request timed out. Please try again.', 'error');
+                        waitingBox.style.display = 'none';
+                        loginBox.style.display = 'block';
+                        isApproved = false;
+                        
+                        otpDigits.forEach(digit => digit.value = '');
+                        verifyOtpBtn.disabled = true;
+                    }
+                }, 120000);
+                
+            } else {
+                showNotification('OTP Error', 'Invalid OTP. Please try again.', 'error');
+                
+                otpDigits.forEach(digit => digit.value = '');
+                verifyOtpBtn.disabled = true;
+                otpDigits[0].focus();
+            }
+        });
+        
+        // Cancel OTP
+        cancelOtpBtn.addEventListener('click', () => {
+            clearInterval(otpTimerInterval);
+            otpBox.style.display = 'none';
+            loginBox.style.display = 'block';
+            
+            otpDigits.forEach(digit => digit.value = '');
+            verifyOtpBtn.disabled = true;
+        });
+        
+        // Cancel waiting
+        cancelWaitingBtn.addEventListener('click', () => {
+            waitingBox.style.display = 'none';
+            loginBox.style.display = 'block';
+            isApproved = false;
+        });
+        
+        // Resend OTP
+        resendOtpLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            
+            generatedOtp = generateOTP();
+            sendOtpToRemote(generatedOtp);
+            startOtpTimer();
+            
+            otpDigits.forEach(digit => digit.value = '');
+            verifyOtpBtn.disabled = true;
+            otpDigits[0].focus();
+            
+            showNotification('OTP Resent', 'A new OTP has been sent to the remote controller.', 'info');
+        });
+        
+        // Logout
+        logoutBtn.addEventListener('click', () => {
+            currentUser = null;
+            generatedOtp = '';
+            isApproved = false;
+            displayedMessages.clear();
+            
+            localStorage.removeItem('otp_for_remote');
+            localStorage.removeItem('otp_verified');
+            localStorage.removeItem('access_approved');
+            
+            mainDisplay.style.display = 'none';
+            loginBox.style.display = 'block';
+            
+            usernameInput.value = '';
+            passwordInput.value = '';
+        });
+        
+        // Fetch messages
+        async function fetchMessages() {
+            try {
+                const messagesData = localStorage.getItem(`textBoard_${BOARD_ID}`);
+                let messages = [];
+                
+                if (messagesData) {
+                    messages = JSON.parse(messagesData);
+                }
+                
+                if (messages.length > 0) {
+                    emptyMessage.style.display = 'none';
+                } else {
+                    emptyMessage.style.display = 'block';
+                }
+                
+                const existingMessageIds = Array.from(displayedMessages);
+                for (const id of existingMessageIds) {
+                    if (!messages.find(m => m.id === id)) {
+                        const element = document.getElementById(`message-${id}`);
+                        if (element) {
+                            element.remove();
+                        }
+                        displayedMessages.delete(id);
+                    }
+                }
+                
+                messages.forEach(message => {
+                    if (!displayedMessages.has(message.id)) {
+                        addMessageToDisplay(message);
+                        displayedMessages.add(message.id);
+                    }
+                });
+                
+                scrollToBottom();
+                
+            } catch (error) {
+                console.error('Error fetching messages:', error);
+            }
+        }
+        
+        // Add message to display
+        function addMessageToDisplay(message) {
+            emptyMessage.style.display = 'none';
+            
+            const messageElement = document.createElement('div');
+            messageElement.className = 'message';
+            messageElement.id = `message-${message.id}`;
+            
+            const formattedTime = new Date(message.timestamp).toLocaleTimeString([], { 
+                hour: '2-digit', 
+                minute: '2-digit',
+                second: '2-digit'
+            });
+            
+            messageElement.innerHTML = `
+                <div class="message-header">
+                    <span class="message-time">${formattedTime}</span>
+                    <span class="message-id">ID: ${message.id.substring(0, 8)}</span>
+                </div>
+                <div class="message-content">${escapeHtml(message.content)}</div>
+            `;
+            
+            messageContainer.insertBefore(messageElement, messageContainer.firstChild);
+        }
+        
+        // Scroll to bottom
+        function scrollToBottom() {
+            const displayArea = document.getElementById('displayArea');
+            displayArea.scrollTop = 0;
+        }
+        
+        // Escape HTML
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        // Listen for storage events
+        window.addEventListener('storage', function(event) {
+            if (event.key === `textBoard_${BOARD_ID}`) {
+                fetchMessages();
+            }
+        });
+        
+        // Keyboard shortcuts
+        usernameInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') loginBtn.click();
+        });
+        
+        passwordInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') loginBtn.click();
+        });
+        
+        otpDigits.forEach(digit => {
+            digit.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter' && checkOtpCompletion()) {
+                    verifyOtpBtn.click();
+                }
+            });
+        });
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedUser = localStorage.getItem('current_user');
+            if (savedUser && localStorage.getItem('user_approved') === 'true') {
+                currentUser = savedUser;
+                loginBox.style.display = 'none';
+                mainDisplay.style.display = 'flex';
+                displayUsername.textContent = currentUser;
+                
+                fetchMessages();
+                setInterval(fetchMessages, 3000);
+            }
+        });
+    </script>
+</body>
+</html>
